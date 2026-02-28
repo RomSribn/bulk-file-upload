@@ -1,0 +1,41 @@
+.bulk-upload-form {
+  display: flex;
+  flex-direction: column;
+  width: 700px;
+  min-height: 786px;
+  background: var(--colors-tones-neutral-n-100);
+}
+
+.bulk-upload-form__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 40px 40px;
+  flex: 1;
+}
+
+.bulk-upload-form__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bulk-upload-form__results {
+  gap: 16px;
+}
+
+.bulk-upload-form__results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bulk-upload-form__section-title {
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-20);
+  margin: 0;
+}

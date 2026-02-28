@@ -1,0 +1,32 @@
+.mapping-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 16px;
+  background: var(--colors-tones-neutral-n-99);
+  border-radius: 8px;
+}
+
+.mapping-stats__item {
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-40);
+}
+
+.mapping-stats__item strong {
+  color: var(--colors-tones-neutral-n-20);
+  font-weight: 600;
+}
+
+.mapping-stats__item--matched strong {
+  color: var(--colors-tones-green-g-50);
+}
+
+.mapping-stats__item--no-match strong {
+  color: var(--colors-tones-red-r-50);
+}
+
+.mapping-stats__item--multiple strong {
+  color: var(--colors-tones-tertiary-t-50);
+}

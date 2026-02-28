@@ -1,0 +1,41 @@
+.file-mapping-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.file-mapping-list__header {
+  display: grid;
+  grid-template-columns: 1fr auto 280px;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.file-mapping-list__header-item {
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.file-mapping-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.file-mapping-list__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-50);
+  text-align: center;
+}

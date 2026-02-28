@@ -1,0 +1,24 @@
+.step-field-selection {
+  width: 100%;
+}
+
+.step-field-selection__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step-field-selection__title {
+  font-family: var(--general--heading---font-family);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.step-field-selection__description {
+  font-family: var(--general---font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--colors-tones-neutral-n-20);
+}
