@@ -1,0 +1,32 @@
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 40px 40px 0;
+  gap: 12px;
+}
+
+.card-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-header__title {
+  font-family: var(--general--heading---font-family);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 28px;
+  color: var(--colors-tones-neutral-n-0);
+  margin: 0;
+}
+
+.card-header__subtitle {
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-30);
+  margin: 0;
+}

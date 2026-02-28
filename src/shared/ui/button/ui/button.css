@@ -1,0 +1,115 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap--small);
+  border: none;
+  border-radius: var(--border-radius--medium);
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+  min-width: 40px;
+}
+
+/* Sizes */
+.btn--small {
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.btn--medium {
+  padding: 10px 16px;
+  min-height: 40px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.btn--large {
+  padding: 8px 16px;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Icon only buttons */
+.btn--icon-only.btn--small {
+  padding: 6px;
+  min-width: 32px;
+}
+
+.btn--icon-only.btn--medium {
+  padding: 10px;
+  min-width: 40px;
+}
+
+.btn--icon-only.btn--large {
+  padding: 8px;
+  min-width: 48px;
+}
+
+/* Primary variant */
+.btn--primary {
+  background-color: var(--colors-tones-primary-p-50);
+  color: var(--colors-tones-neutral-n-100);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--colors-tones-primary-p-60);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--colors-tones-primary-p-40);
+}
+
+.btn--primary:disabled {
+  background-color: var(--colors-tones-primary-p-70);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+/* Secondary variant */
+.btn--secondary {
+  background-color: var(--colors-tones-primary-p-95);
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--colors-tones-neutral-n-90);
+}
+
+.btn--secondary:active:not(:disabled) {
+  background-color: var(--colors-tones-neutral-n-80);
+}
+
+.btn--secondary:disabled {
+  background-color: var(--colors-tones-primary-p-95);
+  color: var(--colors-tones-primary-p-70);
+  cursor: not-allowed;
+}
+
+/* Tertiary variant */
+.btn--tertiary {
+  background-color: transparent;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.btn--tertiary:hover:not(:disabled) {
+  background-color: var(--colors-tones-neutral-n-93);
+}
+
+.btn--tertiary:active:not(:disabled) {
+  background-color: var(--colors-tones-neutral-n-90);
+}
+
+.btn--tertiary:disabled {
+  color: var(--colors-tones-neutral-n-60);
+  cursor: not-allowed;
+}
+
+/* Icon styles */
+.btn__icon {
+  flex-shrink: 0;
+}

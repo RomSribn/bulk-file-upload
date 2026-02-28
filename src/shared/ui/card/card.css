@@ -1,0 +1,13 @@
+.card {
+  background: var(--colors-tones-neutral-n-100);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.card--default {
+  box-shadow: var(--drop-shadow--low);
+}
+
+.card--bordered {
+  border: 2px solid var(--colors-tones-primary-p-95);
+}

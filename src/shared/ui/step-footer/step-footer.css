@@ -1,0 +1,14 @@
+.step-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px 40px;
+  gap: 10px;
+}
+
+.step-footer__left,
+.step-footer__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

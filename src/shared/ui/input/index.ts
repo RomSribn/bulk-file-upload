@@ -1,0 +1,1 @@
+export { Input, type InputSize } from './input';

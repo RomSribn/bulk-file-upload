@@ -1,0 +1,66 @@
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 24px;
+  background: var(--colors-tones-neutral-n-99);
+  border: 2px dashed var(--colors-tones-neutral-n-80);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.file-upload:hover:not(.file-upload--disabled) {
+  background: var(--colors-tones-neutral-n-97);
+  border-color: var(--colors-tones-primary-p-70);
+}
+
+.file-upload:focus-visible {
+  outline: 2px solid var(--colors-tones-primary-p-50);
+  outline-offset: 2px;
+}
+
+.file-upload--dragging {
+  background: var(--colors-tones-primary-p-99);
+  border-color: var(--colors-tones-primary-p-50);
+}
+
+.file-upload--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.file-upload__input {
+  display: none;
+}
+
+.file-upload__icon {
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.file-upload__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-upload__title {
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.file-upload__subtitle {
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-40);
+  text-align: center;
+}

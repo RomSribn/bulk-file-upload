@@ -1,0 +1,119 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.input__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.input__label-text {
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.input__label-optional {
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-50);
+}
+
+.input__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--colors-tones-neutral-n-0);
+  background-color: var(--colors-tones-neutral-n-100);
+  border: 2px solid var(--colors-tones-neutral-n-90);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--colors-tones-primary-p-70);
+}
+
+.input:disabled {
+  background-color: var(--colors-tones-neutral-n-99);
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--colors-tones-neutral-n-50);
+}
+
+/* Sizes */
+.input--small {
+  padding: 6px 12px;
+  min-height: 40px;
+}
+
+.input--medium {
+  padding: 10px 12px;
+  min-height: 48px;
+}
+
+.input--large {
+  padding: 12px 16px;
+  min-height: 56px;
+}
+
+/* With icon */
+.input--with-icon {
+  padding-left: 44px;
+}
+
+.input__icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.input__icon--leading {
+  left: 12px;
+  pointer-events: none;
+}
+
+/* Error state */
+.input--error {
+  border-color: var(--colors-tones-red-r-60);
+}
+
+.input--error:focus {
+  border-color: var(--colors-tones-red-r-50);
+}
+
+.input__error {
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-red-r-50);
+}
+
+.input__hint {
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-40);
+}

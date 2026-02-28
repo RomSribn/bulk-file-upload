@@ -1,0 +1,116 @@
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.select__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.select__label-text {
+  font-family: var(--general---font-family);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-20);
+}
+
+.select__label-optional {
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-50);
+}
+
+.select__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  font-family: var(--general---font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--colors-tones-neutral-n-0);
+  background-color: var(--colors-tones-neutral-n-100);
+  border: 2px solid var(--colors-tones-neutral-n-90);
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.2s;
+  padding-right: 48px;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--colors-tones-primary-p-70);
+}
+
+.select:disabled {
+  background-color: var(--colors-tones-neutral-n-99);
+  cursor: not-allowed;
+}
+
+.select--placeholder {
+  color: var(--colors-tones-neutral-n-50);
+}
+
+/* Sizes */
+.select--small {
+  padding: 6px 48px 6px 12px;
+  min-height: 40px;
+}
+
+.select--medium {
+  padding: 10px 48px 10px 12px;
+  min-height: 48px;
+}
+
+.select--large {
+  padding: 12px 48px 12px 16px;
+  min-height: 56px;
+}
+
+/* Icon */
+.select__icon {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--colors-tones-neutral-n-20);
+  pointer-events: none;
+}
+
+/* Error state */
+.select--error {
+  border-color: var(--colors-tones-red-r-60);
+}
+
+.select--error:focus {
+  border-color: var(--colors-tones-red-r-50);
+}
+
+.select__error {
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-red-r-50);
+}
+
+.select__hint {
+  font-family: var(--general---font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colors-tones-neutral-n-40);
+}
