@@ -1,0 +1,14 @@
+.mapping-review-form {
+  display: flex;
+  flex-direction: column;
+  width: 700px;
+  min-height: 786px;
+  background: var(--colors-tones-neutral-n-100);
+}
+
+.mapping-review-form__body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 40px 40px;
+  flex: 1;
+}
