@@ -1,0 +1,46 @@
+.bulk-upload-widget__complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 48px;
+  min-height: 400px;
+  background: var(--colors-neutral-white);
+  border: 2px solid var(--colors-border-primary);
+  border-radius: 20px;
+}
+
+.bulk-upload-widget__complete h2 {
+  font-family: var(--general---font-family);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--colors-text-primary);
+}
+
+.bulk-upload-widget__complete p {
+  font-family: var(--general---font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--colors-text-secondary);
+  text-align: center;
+}
+
+.bulk-upload-widget__complete button {
+  padding: 12px 24px;
+  font-family: var(--general---font-family);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--colors-neutral-white);
+  background: var(--colors-brand-primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bulk-upload-widget__complete button:hover {
+  background: var(--colors-brand-primary-dark);
+}

@@ -1,0 +1,13 @@
+.bulk-upload-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--colors-tones-neutral-n-100);
+  padding: 24px;
+}
+
+.bulk-upload-page__container {
+  width: 100%;
+  max-width: 800px;
+}
