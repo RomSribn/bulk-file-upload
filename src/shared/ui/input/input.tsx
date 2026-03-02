@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import cn from 'classnames';
 import type { LucideIcon } from 'lucide-react';
 
-import { generateId } from '../../lib';
+import { generateId } from '@/shared/lib';
+
 import './input.css';
 
 export type InputSize = 'small' | 'medium' | 'large';

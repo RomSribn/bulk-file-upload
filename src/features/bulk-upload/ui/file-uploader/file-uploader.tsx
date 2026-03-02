@@ -1,6 +1,6 @@
-import { FileUpload, Button } from '../../../../shared/ui';
-import type { MappingField } from '../../model/types';
+import { FileUpload, Button } from '@/shared/ui';
 
+import type { MappingField } from '@/features/bulk-upload';
 import './file-uploader.css';
 
 interface FileUploaderProps {

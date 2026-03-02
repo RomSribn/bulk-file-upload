@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 
-import { FileMappingItem } from '../file-mapping-item/file-mapping-item';
-import type { FileMapping, Student } from '../../model/types';
-
+import { FileMappingItem, type FileMapping, type Student } from '@/features/bulk-upload';
 import './file-mapping-list.css';
 
 interface FileMappingListProps {

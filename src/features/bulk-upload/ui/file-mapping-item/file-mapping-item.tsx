@@ -1,10 +1,14 @@
 import  { useMemo } from 'react';
-import { FileText } from 'lucide-react';
+import { File } from 'lucide-react';
 
-import { Select, Badge } from '../../../../shared/ui';
-import type { SelectOption, BadgeVariant } from '../../../../shared/ui';
+import { 
+  Select, 
+  Badge,
+  type SelectOption, 
+  type BadgeVariant
+} from '@/shared/ui';
 
-import type { FileMapping, Student, MatchStatus } from '../../model/types';
+import type { FileMapping, Student, MatchStatus } from '@/features/bulk-upload';
 
 import './file-mapping-item.css';
 
@@ -38,7 +42,7 @@ export function FileMappingItem({
   return (
     <div className="file-mapping-item">
       <div className="file-mapping-item__file">
-        <FileText size={20} className="file-mapping-item__icon" />
+        <File size={20} className="file-mapping-item__icon" />
         <span className="file-mapping-item__name">{mapping.fileName}</span>
       </div>
       

@@ -1,7 +1,8 @@
-import { FileText, ArrowRight } from 'lucide-react';
+import { File, ArrowRight } from 'lucide-react';
+
+import type { FileMapping, Student } from '@/features/bulk-upload';
 
 import { MappedControl } from '../mapped-control/mapped-control';
-import type { FileMapping, Student } from '../../../bulk-upload/model/types';
 import { getFileSize } from '../../lib/get-file-size';
 
 import './mapping-table.css';
@@ -31,7 +32,7 @@ export function MappingTable({ mappings, students, onMappingChange }: MappingTab
             <div className="mapping-table__cell">
               <div className="mapping-table__file-info">
                 <div className="mapping-table__file-icon">
-                  <FileText size={20} />
+                  <File size={20} />
                 </div>
                 <div className="mapping-table__file-details">
                   <div className="mapping-table__file-name">{mapping.fileName}</div>

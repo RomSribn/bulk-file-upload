@@ -1,11 +1,16 @@
 import { useState, useCallback } from 'react';
 import { Search } from 'lucide-react';
 
-import { Select, Input, Card, CardHeader, StepFooter, FileUpload } from '../../../../shared/ui';
-import { useFileMatching } from '../../model/use-file-matching';
-import { FileMappingList } from '../file-mapping-list/file-mapping-list';
-import { MappingStats } from '../mapping-stats/mapping-stats';
-import type { FileMapping, MappingField, Student } from '../../model/types';
+import { Select, Input, Card, CardHeader, StepFooter, FileUpload } from '@/shared/ui';
+
+import {
+  useFileMatching, 
+  FileMappingList, 
+  MappingStats, 
+  type FileMapping, 
+  type MappingField, 
+  type Student 
+} from '@/features/bulk-upload';
 
 import './bulk-upload-form.css';
 

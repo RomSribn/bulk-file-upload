@@ -1,6 +1,5 @@
-import { Select, Button } from '../../../../shared/ui';
-import type { SelectOption } from '../../../../shared/ui';
-import type { MappingField } from '../../model/types';
+import { Select, Button, type SelectOption } from '@/shared/ui';
+import type { MappingField } from '@/features/bulk-upload';
 
 import './field-selector.css';
 

@@ -1,7 +1,7 @@
-import { Card, CardHeader, StepFooter } from '../../../../shared/ui';
-import type { FileMapping, Student } from '../../../bulk-upload/model/types';
-import { MappingTable } from '../mapping-table/mapping-table';
+import { Card, CardHeader, StepFooter } from '@/shared/ui';
+import type { FileMapping, Student } from '@/features/bulk-upload';
 
+import { MappingTable } from '../mapping-table/mapping-table';
 import './mapping-review-form.css';
 
 interface MappingReviewFormProps {

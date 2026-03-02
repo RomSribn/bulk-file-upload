@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import cn from 'classnames';
 import { ChevronDown } from 'lucide-react';
 
-import { generateId } from '../../lib';
+import { generateId } from '@/shared/lib';
+
 import './select.css';
 
 export type SelectSize = 'small' | 'medium' | 'large';

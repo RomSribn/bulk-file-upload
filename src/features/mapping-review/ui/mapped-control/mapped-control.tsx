@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import { Edit2, User } from 'lucide-react';
 
-import { Select } from '../../../../shared/ui';
-import type { Student } from '../../../bulk-upload/model/types';
+import { Select } from '@/shared/ui';
+import type { Student } from '@/features/bulk-upload';
 
 import './mapped-control.css';
 

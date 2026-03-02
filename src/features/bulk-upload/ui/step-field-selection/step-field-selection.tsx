@@ -1,6 +1,4 @@
-import { FieldSelector } from '../field-selector/field-selector';
-import type { MappingField } from '../../model/types';
-
+import { FieldSelector, type MappingField } from '@/features/bulk-upload';
 import './step-field-selection.css';
 
 interface StepFieldSelectionProps {

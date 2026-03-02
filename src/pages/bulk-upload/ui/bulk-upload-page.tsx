@@ -1,4 +1,4 @@
-import { BulkUploadWidget } from '../../../widgets/bulk-upload-widget';
+import { BulkUploadWidget } from '@/widgets/bulk-upload-widget';
 import './bulk-upload-page.css';
 
 export function BulkUploadPage() {
