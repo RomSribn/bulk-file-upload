@@ -1,34 +1,46 @@
+import type { MappingField } from '../model/types';
+
+// Common file suffixes to remove for name matching
+const FILE_SUFFIXES = /\b(?:report|transcript|document|file|assignment|homework|exam|test|quiz|project|paper|essay|submission|grade|grades)\b/gi;
+
+const extractionStrategies: Record<MappingField, (fileName: string) => string | null> = {
+  id: (fileName: string) => {
+    const match = fileName.match(/(\d{4,})/);
+    return match ? match[1] : null;
+  },
+  
+  studentID: (fileName: string) => {
+    const match = fileName.match(/([A-Z]+\d+)/i);
+    return match ? match[1].toUpperCase() : null;
+  },
+  
+  name: (fileName: string) => {
+    const cleaned = fileName
+      .replace(/[-_]/g, ' ')
+      .replace(FILE_SUFFIXES, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    
+    const nameMatch = cleaned.match(/^([A-Za-z\s]+?)(?:\s*\d+)?$/);
+    return nameMatch ? nameMatch[1].trim() : cleaned;
+  }
+};
+
 /**
- * Extract potential identifier from filename
- * Handles cases like "12345.pdf", "12345 transcript.pdf", "John Smith report.pdf"
+ * Extract potential identifier from filename based on mapping field
  * 
  * @example
- * extractIdentifier("12345.pdf") // "12345"
- * extractIdentifier("12345 transcript.pdf") // "12345"
- * extractIdentifier("John Smith report.pdf") // "John Smith"
- * extractIdentifier("Jane_Doe_assignment.docx") // "Jane Doe assignment"
- * extractIdentifier("S12346-homework.pdf") // "S12346"
+ * extractIdentifier("12345.pdf", "id") // "12345"
+ * extractIdentifier("12345 transcript.pdf", "id") // "12345"
+ * extractIdentifier("John Smith report.pdf", "name") // "John Smith"
+ * extractIdentifier("Jane_Doe_assignment.docx", "name") // "Jane Doe"
+ * extractIdentifier("S12346-homework.pdf", "studentID") // "S12346"
  */
-export function extractIdentifier(fileName: string): string {
+export function extractIdentifier(fileName: string, mappingField: MappingField): string {
   const nameWithoutExt = fileName.replace(/\.[^/.]+$/, '');
   
-  // For ID matching, try to extract numbers at the beginning
-  const idMatch = nameWithoutExt.match(/^(\d+)/);
-  if (idMatch) {
-    return idMatch[1];
-  }
+  const strategy = extractionStrategies[mappingField];
+  const result = strategy(nameWithoutExt);
   
-  // For studentID matching (e.g., "S12345")
-  const studentIdMatch = nameWithoutExt.match(/^([A-Z]\d+)/i);
-  if (studentIdMatch) {
-    return studentIdMatch[1].toUpperCase();
-  }
-  
-  // For name matching, try to extract text before common keywords
-  const nameMatch = nameWithoutExt.match(/^([^-_]+?)(?:\s+(?:report|transcript|document|file|assignment|homework|exam|test|quiz|project|paper|essay|submission))?$/i);
-  if (nameMatch) {
-    return nameMatch[1].trim();
-  }
-  
-  return nameWithoutExt.trim();
+  return result || nameWithoutExt.trim();
 }

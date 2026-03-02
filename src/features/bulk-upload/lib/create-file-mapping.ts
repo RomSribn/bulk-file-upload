@@ -23,7 +23,7 @@ export function createFileMapping(
   students: Student[],
   mappingField: MappingField
 ): FileMapping {
-  const identifier = extractIdentifier(file.name);
+  const identifier = extractIdentifier(file.name, mappingField);
   const matches = matchStudents(identifier, students, mappingField);
   
   const matchStatus = determineMatchStatus(matches.length);
