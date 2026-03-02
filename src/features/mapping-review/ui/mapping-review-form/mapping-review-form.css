@@ -12,3 +12,13 @@
   padding: 24px 40px 40px;
   flex: 1;
 }
+
+.mapping-review-form__error {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background-color: var(--colors-tones-red-r-99);
+  color: var(--colors-tones-red-r-30);
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid var(--colors-tones-red-r-90);
+}

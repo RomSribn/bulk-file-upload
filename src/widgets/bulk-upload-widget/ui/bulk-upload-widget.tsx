@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
 
-import { BulkUploadForm } from '../../../features/bulk-upload';
-import { MappingReviewForm } from '../../../features/mapping-review';
-import { useFileMatching } from '../../../features/bulk-upload/model/use-file-matching';
+import { BulkUploadForm, useFileMatching } from '@/features/bulk-upload';
+import { MappingReviewForm } from '@/features/mapping-review';
+
+import { useFileUpload, type FileUploadInput } from '@/entities/file-upload';
+import { students as  mockStudents} from '@/shared/data/students';
 
 import { useBulkUploadFlow } from '../model/use-bulk-upload-flow';
-import { students as  mockStudents} from '../../../shared/data/students';
-
 import './bulk-upload-widget.css';
 
 interface BulkUploadWidgetProps {
@@ -24,18 +24,32 @@ export function BulkUploadWidget({ onComplete }: BulkUploadWidgetProps) {
   } = useBulkUploadFlow();
   
   const { updateMapping } = useFileMatching(mockStudents);
+  const { uploadFiles, isUploading, uploadResult } = useFileUpload();
   
   const handleMappingChange = useCallback((fileName: string, studentId: string | null) => {
     const updatedMappings = updateMapping(fileMappings, fileName, studentId);
     proceedToReview(updatedMappings);
   }, [fileMappings, updateMapping, proceedToReview]);
   
-  const handleConfirmUpload = useCallback(() => {
-    // TODO: submit the mappings to the API
-    console.log('Uploading files with mappings:', fileMappings);
-    complete();
-    onComplete?.();
-  }, [fileMappings, complete, onComplete]);
+  const handleConfirmUpload = useCallback(async () => {
+    const fileInputs: FileUploadInput[] = fileMappings
+      .filter(mapping => mapping.mappedStudentId)
+      .map(mapping => ({
+        studentID: mapping.mappedStudentId!,
+        fileName: mapping.fileName,
+        fileContentType: mapping.file.type || 'application/octet-stream'
+      }));
+    
+    const result = await uploadFiles(fileInputs);
+    
+    if (result.success) {
+      console.log(`Successfully uploaded ${result.uploadedFiles} files`);
+      complete();
+      onComplete?.();
+    } else {
+      console.error('Upload failed:', result.error);
+    }
+  }, [fileMappings, uploadFiles, complete, onComplete]);
   
   const handleCancel = useCallback(() => {
     reset();
@@ -60,6 +74,8 @@ export function BulkUploadWidget({ onComplete }: BulkUploadWidgetProps) {
         onConfirm={handleConfirmUpload}
         onCancel={handleCancel}
         onMappingChange={handleMappingChange}
+        isUploading={isUploading}
+        uploadError={uploadResult?.error}
       />
     );
   }

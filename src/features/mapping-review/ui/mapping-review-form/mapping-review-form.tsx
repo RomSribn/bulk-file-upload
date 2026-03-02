@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import { Card, CardHeader, StepFooter } from '@/shared/ui';
 import type { FileMapping, Student } from '@/features/bulk-upload';
 
@@ -11,6 +13,8 @@ interface MappingReviewFormProps {
   onConfirm: () => void;
   onCancel?: () => void;
   onMappingChange: (fileName: string, studentId: string | null) => void;
+  isUploading?: boolean;
+  uploadError?: string;
 }
 
 export function MappingReviewForm({
@@ -19,8 +23,12 @@ export function MappingReviewForm({
   onBack,
   onConfirm,
   onCancel,
-  onMappingChange
+  onMappingChange,
+  isUploading = false,
+  uploadError
 }: MappingReviewFormProps) {
+  const hasValidMappings = useMemo(() => mappings.some(m => m.mappedStudentId), [mappings]);
+  
   return (
     <Card className="mapping-review-form" variant="bordered">
       <CardHeader
@@ -30,6 +38,12 @@ export function MappingReviewForm({
       />
       
       <div className="mapping-review-form__body">
+        {uploadError && (
+          <div className="mapping-review-form__error">
+            {uploadError}
+          </div>
+        )}
+        
         <MappingTable
           mappings={mappings}
           students={students}
@@ -42,8 +56,8 @@ export function MappingReviewForm({
         onCancel={onCancel || (() => {})}
         onBack={onBack}
         onConfirm={onConfirm}
-        confirmLabel="Confirm & Upload"
-        canProceed={true}
+        confirmLabel={isUploading ? 'Uploading...' : 'Confirm & Upload'}
+        canProceed={hasValidMappings && !isUploading}
       />
     </Card>
   );
